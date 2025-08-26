@@ -1,0 +1,824 @@
+/* =======================================================
+   1. General Setup & Variables
+======================================================= */
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #16213e;
+    --accent-neon: #00ffff;
+    --accent-neon-secondary: #e94560;
+    --text-light: #e0e0e0;
+    --text-medium: #a0a0a0;
+    --font-primary: 'Orbitron', sans-serif;
+    --font-secondary: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 80px; /* Prevents content from hiding under fixed nav */
+    cursor: none;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-primary);
+    color: var(--accent-neon);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px var(--accent-neon), 0 0 10px var(--accent-neon);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* =======================================================
+   2. Utility Classes (Cursor, Buttons)
+======================================================= */
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-neon);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+.cursor-hover {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 255, 255, 0.2);
+}
+
+body:hover a, body:hover button, body:hover .portfolio-item {
+    cursor: none;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--accent-neon);
+    border: 2px solid var(--accent-neon);
+    padding: 12px 30px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: var(--font-primary);
+    letter-spacing: 1px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 0 10px var(--accent-neon), inset 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.cta-button:hover {
+    background-color: var(--accent-neon);
+    color: var(--primary-bg);
+    box-shadow: 0 0 20px var(--accent-neon), 0 0 30px var(--accent-neon-secondary);
+    transform: translateY(-3px);
+}
+
+/* =======================================================
+   FIX: Section Spacing and Title Alignment
+======================================================= */
+
+/* Adds extra space above the About section */
+#about.container {
+    padding-top: 120px; 
+}
+
+/* This rule will center ALL of your main section titles */
+section h2 {
+    text-align: center;
+}
+
+/* =======================================================
+   3. Navigation
+======================================================= */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(22, 33, 62, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 255, 255, 0.1);
+}
+
+.nav-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo img {
+    max-height: 60px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover img {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-neon);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active-link {
+    color: var(--accent-neon);
+    text-shadow: 0 0 8px var(--accent-neon);
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active-link::after {
+    width: 70%;
+}
+
+/* =======================================================
+   4. Hero Section
+======================================================= */
+#hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background-color: #10101a;
+    margin-top: -80px; /* Counteract body padding for full height */
+}
+
+.hero-background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--accent-neon), 0 0 20px var(--accent-neon);
+    line-height: 1.2;
+}
+
+.hero-content .tagline {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =======================================================
+   5. About Section
+======================================================= */
+#about {
+    background-color: var(--secondary-bg);
+}
+
+#about h2 {
+    margin-bottom: 50px;
+}
+
+.about-top-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.about-image-square {
+    flex: 0 0 250px;
+    height: 250px;
+}
+
+.about-image-square img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid var(--accent-neon);
+    box-shadow: 0 0 20px var(--accent-neon);
+}
+
+.about-basic-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-basic-info h3 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.about-basic-info .designer-title-custom {
+    font-size: 1.2rem;
+    color: var(--accent-neon-secondary);
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.about-basic-info h4 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.about-basic-info .about-me-short {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.about-basic-info .availability-status-custom em {
+    color: var(--accent-neon);
+}
+
+.about-skills-section {
+    margin-bottom: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.about-skills-section > h4 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.skill-category {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.skill-category h5 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--accent-neon-secondary);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.skill-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.skill-category ul li {
+    margin-bottom: 0.8rem;
+    padding-left: 25px;
+    position: relative;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.skill-category ul li .skill-icon {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    font-size: 1.1em;
+}
+
+.education-download-centered-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 30px 0;
+    border-top: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.education-details-column {
+    flex: 1;
+    min-width: 300px;
+}
+
+.education-details-column h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.education-list-custom {
+    list-style: none;
+    padding: 0;
+}
+
+.education-list-custom li {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+.education-list-custom li strong {
+    color: var(--accent-neon);
+}
+
+.resume-button-column {
+    flex: 0 1 300px;
+    text-align: right;
+}
+
+.resume-btn-custom {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+}
+.resume-btn-custom i {
+    margin-right: 8px;
+}
+
+/* =======================================================
+   6. Portfolio Section
+======================================================= */
+#portfolio {
+    background-color: var(--primary-bg);
+}
+
+.portfolio-categories {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.filter-button {
+    background: transparent;
+    border: 1px solid var(--accent-neon);
+    color: var(--accent-neon);
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.filter-button:hover, .filter-button.active {
+    background-color: var(--accent-neon);
+    color: var(--primary-bg);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px var(--accent-neon), 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(26, 26, 46, 0.9) 80%);
+    color: var(--text-light);
+    padding: 20px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.portfolio-item:hover .portfolio-item-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-item-overlay h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: none;
+}
+
+.portfolio-item-overlay p {
+    font-size: 0.9rem;
+    color: var(--accent-neon);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content-wrapper {
+    background-color: var(--secondary-bg);
+    margin: auto;
+    padding: 30px;
+    border: 1px solid var(--accent-neon);
+    border-radius: 10px;
+    width: 80%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 30px var(--accent-neon);
+    animation: modalOpen 0.5s ease-out;
+}
+@keyframes modalOpen {
+    from { opacity: 0; transform: scale(0.9) translateY(-20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.close-button {
+    color: var(--accent-neon-secondary);
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+.close-button:hover, .close-button:focus {
+    color: #fff;
+    cursor: pointer;
+}
+
+#modalImage {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+#modalTitle {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#modalDescription {
+    line-height: 1.7;
+}
+
+/* =======================================================
+   7. Featured Project Section
+======================================================= */
+#featured-project {
+    background-color: var(--secondary-bg);
+    text-align: center;
+}
+
+.project-intro {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.project-intro h3 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--accent-neon-secondary);
+}
+
+.project-intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-medium);
+}
+
+#featured-project h4 {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.project-deliverables {
+    max-width: 900px;
+    margin: 0 auto 60px auto;
+    padding: 30px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.project-deliverables ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.project-deliverables ul li {
+    font-size: 1rem;
+}
+
+.project-deliverables ul li i {
+    color: var(--accent-neon);
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+.project-cta {
+    margin-top: 40px;
+}
+
+.project-cta .cta-button i {
+    margin-right: 10px;
+}
+
+/* =======================================================
+   8. Contact Section
+======================================================= */
+#contact {
+    background-color: var(--primary-bg);
+}
+
+#contactForm {
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: transparent;
+    border: 1px solid var(--text-medium);
+    border-radius: 5px;
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group label {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    color: var(--text-medium);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus,
+.form-group input:valid, .form-group textarea:valid {
+    border-color: var(--accent-neon);
+    outline: none;
+    box-shadow: 0 0 8px var(--accent-neon);
+}
+
+.form-group input:focus + label, .form-group textarea:focus + label,
+.form-group input:valid + label, .form-group textarea:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--accent-neon);
+    background-color: var(--primary-bg);
+    padding: 0 5px;
+}
+
+#contactForm .cta-button {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+
+contact-socials {
+    text-align: center; /* This will center the <p> tag */
+    margin-top: 40px;
+}
+
+.contact-socials p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: center; /* <<< THIS IS THE FIX */
+}
+
+/* This is the new wrapper for the icons */
+.social-icon-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px; /* Space between icons */
+}
+
+.social-icon {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1rem;
+    margin: 0;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.social-icon i {
+    margin-right: 8px;
+    font-size: 1.5rem;
+}
+.social-icon:hover {
+    color: var(--accent-neon);
+    text-shadow: 0 0 5px var(--accent-neon);
+}
+
+/* =======================================================
+   9. Footer
+======================================================= */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--secondary-bg);
+    border-top: 1px solid var(--accent-neon-secondary);
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+/* =======================================================
+   10. Responsive Design (Media Queries)
+======================================================= */
+@media (max-width: 768px) { /* Tablet and below */
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+    .hero-content .tagline { font-size: 1.2rem; }
+    
+    .nav-content-wrapper { padding: 10px 15px; }
+    .nav-logo img { max-height: 50px; }
+    .nav-links {
+        /* On smaller screens, a hamburger menu is recommended */
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-links li { margin: 5px 10px; }
+    
+    .about-top-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .about-image-square {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 20px;
+    }
+    .education-download-centered-group {
+        flex-direction: column;
+    }
+    .resume-button-column {
+        text-align: center;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .modal-content-wrapper { width: 90%; }
+
+    /* 1. Hide our special custom cursor on touch devices */
+    .custom-cursor {
+        display: none !important; /* Use !important to force it */
+    }
+
+    /* 2. Restore the default system cursor for the whole page */
+    body { 
+        cursor: auto !important;
+    }
+
+    /* 3. ENSURE all clickable items show a pointer finger on devices that have one (like iPads with a mouse) AND work with touch */
+    a, button, .portfolio-item, .filter-button, .social-icon, .close-button {
+        cursor: pointer !important;
+    }
+}
+
+
+@media (max-width: 480px) { /* Mobile specific */
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content .tagline { font-size: 1rem; }
+    .cta-button { padding: 10px 20px; font-size: 0.9rem; }
+
+    .about-image-square {
+        width: 180px;
+        height: 180px;
+    }
+    .about-basic-info h3 { font-size: 1.8rem; }
+    .about-basic-info .designer-title-custom { font-size: 1.1rem; }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
